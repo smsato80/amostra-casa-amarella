@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Amarella | Comida brasileira caseira em Kariya</title>
+<meta name="description" content="Casa Amarella: restaurante de comida caseira brasileira em Takasu, Kariya. Pastel de carne, coxinha de frango e parmegiana com arroz e feijão. Nota 4,9 no Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+/* Sistema: escala tipográfica 16px × 1.25 */
+--paper: oklch(0.965 0.012 95);
+--paper-soft: oklch(0.93 0.016 95);
+--ink: oklch(0.27 0.02 190);
+--ink-soft: oklch(0.48 0.02 190);
+--brand: oklch(0.42 0.07 195);
+--brand-d: oklch(0.31 0.055 195);
+--accent: oklch(0.83 0.11 85);
+--accent-soft: oklch(0.9 0.07 88);
+--deep: oklch(0.23 0.04 195);
+--wa: oklch(0.45 0.11 152);
+--fs-base: 16px;
+--fs-s: calc(var(--fs-base) * 0.8);
+--fs-m: var(--fs-base);
+--fs-l: calc(var(--fs-base) * 1.25);
+--fs-xl: calc(var(--fs-base) * 1.563);
+--fs-2xl:calc(var(--fs-base) * 1.953);
+--fs-hero: clamp(2.2rem, 10.5vw, 3.9rem);
+--radius: 6px;
+--radius-pill: 999px;
+--pad-x: clamp(20px, 5.5vw, 40px);
+--font-display: "Fraunces", serif;
+--font-body: "Archivo", sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:var(--fs-m);line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand-d);outline-offset:3px}
+
+/* HERO */
+.hero{background:var(--deep);color:var(--paper)}
+.hero-photo{height:min(46vh,460px);overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 55%;animation:heroIn 1.1s ease-out both}
+@keyframes heroIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+.hero-body{padding:26px var(--pad-x) 38px;max-width:760px}
+.brand-row{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.brand-row .brand-name{font-family:var(--font-display);font-weight:700;font-size:var(--fs-xl);letter-spacing:.04em;color:var(--paper)}
+.brand-row .brand-name small{display:block;font-family:var(--font-body);font-weight:700;font-size:var(--fs-s);letter-spacing:.28em;color:var(--accent)}
+.hero-place{font-size:var(--fs-s);letter-spacing:.12em;color:var(--paper-soft);border-left:3px solid var(--brand);padding-left:10px;margin-bottom:18px}
+.hero h1{font-family:var(--font-display);font-weight:600;font-size:var(--fs-hero);line-height:1.14;letter-spacing:.005em}
+.hero h1 .hl{color:var(--accent)}
+.hero-sub{margin-top:14px;font-size:var(--fs-m);color:oklch(0.92 0.008 110);max-width:34em}
+.hero-fact{margin-top:16px;font-size:var(--fs-m);color:var(--paper-soft)}
+.hero-fact strong{font-family:var(--font-display);font-weight:700;font-size:var(--fs-2xl);color:var(--accent);letter-spacing:.02em}
+.hero-cta{margin-top:22px;display:flex;flex-direction:column;gap:12px;max-width:420px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 22px;border-radius:var(--radius-pill);font-weight:700;font-size:var(--fs-m);text-decoration:none;text-align:center;transition:transform.18s ease,background-color.18s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--wa);color:oklch(0.99 0 0)}
+.btn-accent{background:var(--accent);color:var(--deep)}
+.btn-ghost{background:transparent;color:var(--paper);border:1.5px solid oklch(0.8 0.015 110)}
+.btn-dark{background:var(--deep);color:var(--paper)}
+
+/* SEÇÕES */
+section{padding:64px var(--pad-x);max-width:860px;margin:0 auto}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-family:var(--font-display);font-weight:600;font-size:var(--fs-2xl);line-height:1.2;letter-spacing:.005em;color:var(--ink)}
+.sec-head p{margin-top:10px;color:var(--ink-soft);max-width:36em}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery figure{overflow:hidden;border-radius:var(--radius)}
+.gallery img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform.35s ease}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery .wide{grid-column:1 / -1}
+.gallery .wide img{aspect-ratio:4/3}
+.sec-photo{margin-top:28px;overflow:hidden;border-radius:var(--radius)}
+.sec-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform.35s ease}
+.sec-photo:hover img{transform:scale(1.02)}
+
+/* Lista editorial */
+.care-list{border-top:1.5px solid var(--brand-d)}
+.care-item{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;padding:26px 2px;border-bottom:1px solid oklch(0.88 0.012 95)}
+.care-item .num{font-family:var(--font-display);font-weight:700;font-size:var(--fs-xl);color:var(--brand-d);line-height:1.3}
+.care-item h3{font-size:var(--fs-l);font-weight:700;color:var(--ink);line-height:1.4}
+.care-item p{grid-column:2;color:var(--ink-soft);max-width:38em}
+
+/* CARDÁPIO */
+.plans{background:var(--accent-soft);color:var(--deep);max-width:none;padding:56px var(--pad-x) 62px}
+.plans-in{max-width:860px;margin:0 auto}
+.plans h2{font-family:var(--font-display);font-weight:600;font-size:var(--fs-2xl);line-height:1.2;letter-spacing:.005em}
+.plans .plans-sub{margin-top:12px;max-width:36em;font-weight:500}
+.plan-list{margin-top:30px;border-top:2px solid var(--deep)}
+.plan-row{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:baseline;padding:22px 2px;border-bottom:1px solid oklch(0.3 0.03 160 / .35)}
+.plan-row h3{font-size:var(--fs-l);font-weight:700;line-height:1.35}
+.plan-row p{grid-column:1;color:oklch(0.33 0.03 160);font-size:var(--fs-m)}
+.plan-price{font-family:var(--font-display);font-weight:700;font-size:var(--fs-2xl);letter-spacing:.01em;white-space:nowrap}
+.plan-price small{font-size:var(--fs-s);font-family:var(--font-body);font-weight:700}
+.plan-note{margin-top:18px;font-size:var(--fs-s);max-width:40em;color:oklch(0.33 0.03 160)}
+.plans-cta{margin-top:28px;display:flex;flex-direction:column;gap:12px;max-width:420px}
+
+/* Info */
+.info-list{display:grid;gap:0;border-top:1.5px solid var(--brand-d)}
+.info-row{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:16px 2px;border-bottom:1px solid oklch(0.88 0.012 95)}
+.info-row dt{font-weight:700;color:var(--brand-d)}
+.info-row dd{color:var(--ink)}
+.info-row a{text-decoration:none;font-weight:700;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1.5px;background-repeat:no-repeat;background-position:left bottom;transition:background-size.25s ease}
+.info-row a:hover{background-size:100% 1.5px}
+
+/* Fechamento */
+.closing{background:var(--deep);color:var(--paper);max-width:none;padding:0}
+.closing-photo{height:min(42vh,400px);overflow:hidden}
+.closing-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.closing-body{padding:52px var(--pad-x) 60px;max-width:860px;margin:0 auto}
+.closing-body h2{font-family:var(--font-display);font-weight:600;font-size:var(--fs-2xl);line-height:1.2;letter-spacing:.005em}
+.closing-body p{margin-top:14px;color:oklch(0.92 0.008 110);max-width:36em}
+.closing-cta{margin-top:28px;display:flex;flex-direction:column;gap:12px;max-width:420px}
+
+footer{padding:30px var(--pad-x) 40px;text-align:center;font-size:var(--fs-s);color:var(--ink-soft);line-height:2}
+footer .credit{border-top:1px solid oklch(0.88 0.012 95);padding-top:20px}
+
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+<div class="hero-photo">
+<img src="fotos/hero.jpg" alt="Pastel de carne da Casa Amarella com a coxinha, os molhos e o vinagrete na mesa (foto real, das avaliações da casa no Tabelog)" fetchpriority="high">
+</div>
+<div class="hero-body">
+<div class="brand-row">
+<div class="brand-name">CASA AMARELLA<small>COMIDA CASEIRA BRASILEIRA · ブラジル家庭料理</small></div>
+</div>
+<p class="hero-place">TAKASU, KARIYA · PERTO DA ESTAÇÃO NODA-SHIMMACHI</p>
+<h1>Comida brasileira <span class="hl">caseira</span> em Kariya</h1>
+<p class="hero-sub">A Casa Amarella abriu em maio de 2026, em Takasu. Quem cozinha é uma brasileira, e o cardápio é o de casa: pastel, coxinha e prato feito com arroz e feijão.</p>
+<p class="hero-fact"><strong>4,9</strong> no Google, em 19 avaliações de clientes</p>
+<div class="hero-cta">
+<a class="btn btn-main" href="https://wa.me/817020289188">Chamar a Casa Amarella no WhatsApp</a>
+<a class="btn btn-ghost" href="#cardapio">Ver o cardápio</a>
+</div>
+</div>
+</header>
+
+<!-- A CASA -->
+<section>
+<div class="sec-head">
+<h2>Uma casa brasileira em Kariya</h2>
+<p>O salão é pequeno e arrumado, com a placa da casa na parede e toalha na mesa. A maior parte do público é brasileira, e quem chega do Japão é recebido do mesmo jeito: a dona fala japonês e explica cada prato.</p>
+</div>
+<div class="care-list">
+<div class="care-item">
+<span class="num">1</span>
+<h3>Pastel e coxinha feitos na casa</h3>
+<p>O pastel de carne vem com vinagrete e três molhos. A coxinha de frango tem massa de batata, crocante por fora e macia por dentro. Foi com eles que a casa abriu as portas.</p>
+</div>
+<div class="care-item">
+<span class="num">2</span>
+<h3>Depois chegou o prato feito</h3>
+<p>A lousa da porta anunciou a novidade: parmegiana de carne ou de frango, acompanhada de arroz com alho e feijão. É o almoço brasileiro completo, sem precisar sair de Kariya.</p>
+</div>
+<div class="care-item">
+<span class="num">3</span>
+<h3>Sem barreira de idioma</h3>
+<p>O cardápio tem versão em japonês e a dona atende nos dois idiomas. Quem nunca comeu comida brasileira entende o que está pedindo, e quem é brasileiro mata a saudade sem cerimônia.</p>
+</div>
+</div>
+<figure class="sec-photo"><img src="fotos/interior.jpg" alt="Salão da Casa Amarella, com a placa da casa na parede e as cadeiras de veludo verde (foto real, das avaliações da casa no Tabelog)"></figure>
+</section>
+
+<!-- CARDÁPIO -->
+<div class="plans" id="cardapio">
+<div class="plans-in">
+<h2>Cardápio</h2>
+<p class="plans-sub">O que a casa serve, do jeito que os clientes contam nas avaliações. O cardápio foi crescendo desde a abertura e muda com o tempo.</p>
+<div class="plan-list">
+<div class="plan-row">
+<h3>Pastel de carne</h3>
+<div class="plan-price">¥800</div>
+<p>Pastel caseiro de carne moída temperada, com vinagrete e três molhos.</p>
+</div>
+<div class="plan-row">
+<h3>Coxinha de frango</h3>
+<div class="plan-price">¥400</div>
+<p>Massa de batata com frango desfiado, frita na hora.</p>
+</div>
+<div class="plan-row">
+<h3>Parmegiana de carne ou de frango</h3>
+<div class="plan-price">prato feito</div>
+<p>Gratinada com queijo, acompanha arroz com alho e feijão.</p>
+</div>
+</div>
+<p class="plan-note">Os preços do pastel e da coxinha são os publicados nas avaliações da casa no Tabelog, da época da abertura. A parmegiana não tem preço publicado. Confirme o cardápio e os valores do dia no WhatsApp.</p>
+<div class="plans-cta">
+<a class="btn btn-dark" href="https://wa.me/817020289188">Perguntar o cardápio do dia</a>
+</div>
+</div>
+</div>
+
+<!-- PRATO -->
+<section>
+<div class="sec-head">
+<h2>A parmegiana, de verdade</h2>
+<p>Esta foto é da casa: a parmegiana gratinada, o arroz soltinho e o potinho de feijão, numa mesa da Casa Amarella. É o prato que os clientes fotografam e postam nas avaliações.</p>
+</div>
+<figure class="sec-photo" style="margin-top:0"><img src="fotos/parmegiana.jpg" alt="Parmegiana da Casa Amarella com arroz branco e feijão, servida na mesa da casa (foto real, das avaliações da casa no Tabelog)"></figure>
+</section>
+
+<!-- GALERIA -->
+<section>
+<div class="sec-head">
+<h2>É comida de casa mesmo</h2>
+<p>As fotos dos pratos e do salão são reais, tiradas das avaliações públicas da casa no Tabelog. Duas fotos no fim da galeria são ilustrativas, de pratos parecidos, e estão marcadas como ilustrativas.</p>
+</div>
+<div class="gallery">
+<figure class="wide"><img src="fotos/pastel.jpg" alt="Close do pastel crocante da Casa Amarella, com a coxinha ao fundo (foto real, das avaliações da casa no Tabelog)"></figure>
+<figure><img src="fotos/coxinha.jpg" alt="Coxinha de frango dourada da Casa Amarella no prato (foto real, das avaliações da casa no Tabelog)"></figure>
+<figure><img src="fotos/pastel-recheio.jpg" alt="Pastel da Casa Amarella aberto, mostrando o recheio de carne moída temperada (foto real, das avaliações da casa no Tabelog)"></figure>
+<figure><img src="fotos/coxinha-dentro.jpg" alt="Coxinha da Casa Amarella partida, mostrando a massa de batata e o frango desfiado (foto real, das avaliações da casa no Tabelog)"></figure>
+<figure><img src="fotos/vinagrete.jpg" alt="Potinho de vinagrete da Casa Amarella, com cebola, tomate e cheiro-verde (foto real, das avaliações da casa no Tabelog)"></figure>
+<figure class="wide"><img src="fotos/parmegiana-ilustrativa.jpg" alt="Filé empanado com molho de tomate e queijo derretido, parecido com a parmegiana da casa (foto ilustrativa)"></figure>
+<figure class="wide"><img src="fotos/prato-ilustrativo.jpg" alt="Prato com frango grelhado, arroz e feijão, no estilo do prato feito brasileiro (foto ilustrativa)"></figure>
+</div>
+</section>
+
+<!-- COMO CHEGAR -->
+<section>
+<div class="sec-head">
+<h2>Como chegar</h2>
+</div>
+<dl class="info-list">
+<div class="info-row"><dt>Endereço</dt><dd>〒448-0812 Aichi, Kariya, Takasu-cho 1-6-8</dd></div>
+<div class="info-row"><dt>Estação</dt><dd>Noda-Shimmachi, a 1,4 km (uns 22 min a pé)</dd></div>
+<div class="info-row"><dt>Horário</dt><dd>Seg, qua e qui: 11:30 às 14:00 e 18:00 às 21:00<br>Sex: 11:30 às 14:00 e 18:00 às 23:00<br>Sáb: 12:00 às 23:00 · Dom: 12:00 às 20:00<br>Terça: fechado<br><span style="color:var(--ink-soft)">Horários do Tabelog (dez/2026). Confirme no WhatsApp antes de ir.</span></dd></div>
+<div class="info-row"><dt>WhatsApp</dt><dd><a href="https://wa.me/817020289188">070-2028-9188</a></dd></div>
+<div class="info-row"><dt>Estacionar</dt><dd>Tem estacionamento</dd></div>
+<div class="info-row"><dt>Pra levar</dt><dd>Tem opção pra levar pra casa</dd></div>
+<div class="info-row"><dt>Pagamento</dt><dd>Cartão e pagamento por QR</dd></div>
+<div class="info-row"><dt>Gasto médio</dt><dd>Almoço ¥1.000 a ¥1.999 · Jantar ¥2.000 a ¥2.999 (faixas do Tabelog)</dd></div>
+<div class="info-row"><dt>Mapa</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Casa+Amarella+Kariya">Abrir a Casa Amarella no Google Maps</a></dd></div>
+</dl>
+</section>
+
+<!-- FECHAMENTO -->
+<div class="closing">
+<div class="closing-photo">
+<img src="fotos/fachada.jpg" alt="Porta da Casa Amarella, com a placa verde da casa e o salão ao fundo (foto real, das avaliações da casa no Tabelog)">
+</div>
+<div class="closing-body">
+<h2>Comida de casa, longe de casa</h2>
+<p>A Casa Amarella fica em Takasu, Kariya, e abriu em maio de 2026. Chama no WhatsApp pra reservar uma mesa ou pedir pra levar.</p>
+<div class="closing-cta">
+<a class="btn btn-main" href="https://wa.me/817020289188">Chamar a Casa Amarella no WhatsApp</a>
+<a class="btn btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+Amarella+Kariya">Ver no Google Maps</a>
+</div>
+</div>
+</div>
+
+<footer>
+<div class="credit">
+Fotos reais da casa (pastel, coxinha, parmegiana, salão e porta): avaliações públicas da Casa Amarella no Tabelog. Fotos ilustrativas (Unsplash): Clark Douglas (filé com queijo) e joe boshra (prato com arroz e feijão).<br>
+Esta página é uma amostra criada pela SatoTech.
+</div>
+<div class="selo-site-demonstrativo" role="note" style="box-sizing:border-box;width:100%;margin-top:14px;padding:12px 18px 14px;border-top:1px solid rgba(128,128,128,.35);text-align:center;font-size:12px;line-height:1.7;letter-spacing:.03em;opacity:.85;">Site demonstrativo criado pela SatoTech. Esta não é a página oficial da loja.<br>SatoTechが作成したデモサイトです。店舗の公式サイトではありません。</div>
+</footer>
+
+</body>
+</html>
