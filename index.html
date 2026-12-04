@@ -125,6 +125,22 @@ footer .credit{border-top:1px solid oklch(0.88 0.012 95);padding-top:20px}
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<style>
+/* KIT DE IMPACTO — camada de movimento (nenhum conteúdo alterado) */
+.kit-rise{animation:kitRise .7s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0s)}
+@keyframes kitRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.kit-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.kit-reveal.kit-in{opacity:1;transform:translateY(0)}
+.btn-main,.btn-accent{position:relative;overflow:hidden}
+.btn-main::after,.btn-accent::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn-main:hover::after,.btn-main:focus-visible::after,.btn-accent:hover::after,.btn-accent:focus-visible::after{left:140%}
+.btn:active{transform:translateY(1px) scale(.98)}
+@media (prefers-reduced-motion: reduce){
+.kit-rise{animation:none!important}
+.kit-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.btn-main::after,.btn-accent::after{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -134,14 +150,14 @@ footer .credit{border-top:1px solid oklch(0.88 0.012 95);padding-top:20px}
 <img src="fotos/hero.jpg" alt="Pastel de carne da Casa Amarella com a coxinha, os molhos e o vinagrete na mesa (foto real, das avaliações da casa no Tabelog)" fetchpriority="high">
 </div>
 <div class="hero-body">
-<div class="brand-row">
+<div class="brand-row kit-rise" style="--d:0s">
 <div class="brand-name">CASA AMARELLA<small>COMIDA CASEIRA BRASILEIRA · ブラジル家庭料理</small></div>
 </div>
-<p class="hero-place">TAKASU, KARIYA · PERTO DA ESTAÇÃO NODA-SHIMMACHI</p>
-<h1>Comida brasileira <span class="hl">caseira</span> em Kariya</h1>
-<p class="hero-sub">A Casa Amarella abriu em maio de 2026, em Takasu. Quem cozinha é uma brasileira, e o cardápio é o de casa: pastel, coxinha e prato feito com arroz e feijão.</p>
-<p class="hero-fact"><strong>4,9</strong> no Google, em 19 avaliações de clientes</p>
-<div class="hero-cta">
+<p class="hero-place kit-rise" style="--d:.09s">TAKASU, KARIYA · PERTO DA ESTAÇÃO NODA-SHIMMACHI</p>
+<h1 class="kit-rise" style="--d:.18s">Comida brasileira <span class="hl">caseira</span> em Kariya</h1>
+<p class="hero-sub kit-rise" style="--d:.27s">A Casa Amarella abriu em maio de 2026, em Takasu. Quem cozinha é uma brasileira, e o cardápio é o de casa: pastel, coxinha e prato feito com arroz e feijão.</p>
+<p class="hero-fact kit-rise" style="--d:.36s"><strong data-count>4,9</strong> no Google, em 19 avaliações de clientes</p>
+<div class="hero-cta kit-rise" style="--d:.45s">
 <a class="btn btn-main" href="https://wa.me/817020289188">Chamar a Casa Amarella no WhatsApp</a>
 <a class="btn btn-ghost" href="#cardapio">Ver o cardápio</a>
 </div>
@@ -182,12 +198,12 @@ footer .credit{border-top:1px solid oklch(0.88 0.012 95);padding-top:20px}
 <div class="plan-list">
 <div class="plan-row">
 <h3>Pastel de carne</h3>
-<div class="plan-price">¥800</div>
+<div class="plan-price" data-count>¥800</div>
 <p>Pastel caseiro de carne moída temperada, com vinagrete e três molhos.</p>
 </div>
 <div class="plan-row">
 <h3>Coxinha de frango</h3>
-<div class="plan-price">¥400</div>
+<div class="plan-price" data-count>¥400</div>
 <p>Massa de batata com frango desfiado, frita na hora.</p>
 </div>
 <div class="plan-row">
@@ -270,5 +286,48 @@ Esta página é uma amostra criada pela SatoTech.
 <div class="selo-site-demonstrativo" role="note" style="box-sizing:border-box;width:100%;margin-top:14px;padding:12px 18px 14px;border-top:1px solid rgba(128,128,128,.35);text-align:center;font-size:12px;line-height:1.7;letter-spacing:.03em;opacity:.85;">Site demonstrativo criado pela SatoTech. Esta não é a página oficial da loja.<br>SatoTechが作成したデモサイトです。店舗の公式サイトではありません。</div>
 </footer>
 
+<script>
+/* KIT DE IMPACTO — reveal no scroll + contadores (transform/opacity apenas) */
+(function(){
+"use strict";
+var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(RM || !("IntersectionObserver" in window)) return;
+var targets = document.querySelectorAll(".sec-head,.care-item,.sec-photo,.gallery figure,.plans h2,.plans-sub,.plan-row,.plan-note,.plans-cta,.info-row,.closing-body");
+targets.forEach(function(el){ el.classList.add("kit-reveal"); });
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){ en.target.classList.add("kit-in"); io.unobserve(en.target); }
+  });
+},{threshold:0.15});
+targets.forEach(function(el){ io.observe(el); });
+setTimeout(function(){ targets.forEach(function(el){ el.classList.add("kit-in"); }); },4000);
+function animateCount(el){
+  var orig = el.textContent.trim();
+  var m = orig.match(/^(\D*)([\d.,]+)(.*)$/);
+  if(!m) return;
+  var prefix = m[1], numStr = m[2], suffix = m[3];
+  var decimal = numStr.indexOf(",") >= 0;
+  var target = parseFloat(numStr.replace(/\./g,"").replace(",","."));
+  if(isNaN(target)) return;
+  var dur = 1200, t0 = null;
+  function frame(t){
+    if(!t0) t0 = t;
+    var p = Math.min((t - t0) / dur, 1);
+    var e = 1 - Math.pow(1 - p, 3);
+    var v = target * e;
+    el.textContent = prefix + (decimal ? v.toFixed(1).replace(".",",") : String(Math.round(v))) + suffix;
+    if(p < 1){ requestAnimationFrame(frame); } else { el.textContent = orig; }
+  }
+  requestAnimationFrame(frame);
+}
+var counters = document.querySelectorAll("[data-count]");
+var cio = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); }
+  });
+},{threshold:0.4});
+counters.forEach(function(el){ cio.observe(el); });
+})();
+</script>
 </body>
 </html>
